@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for proper rendering and mobile responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Dashboard</title>
+    <!-- Link to the external CSS stylesheet -->
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Family Dashboard</h1>
+    </header>
+
+    <main>
+        <!-- Main container for the dashboard widgets -->
+        <section id="dashboard-container">
+            
+            <!-- Weather Widget Card -->
+            <article class="dashboard-card" id="weather-card">
+                <div id="weather-error"></div>
+                <div id="weather-container">
+                    <p>Loading weather data...</p>
+                </div>
+            </article>
+
+            <!-- Currency Exchange Widget Card -->
+            <article class="dashboard-card dark-card" id="currency-card">
+                <div id="currency-error"></div>
+                <div id="currency-container">
+                    <p>Loading currency data...</p>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- Link to the external JavaScript file -->
+    <script src="scripts/app.js"></script>
+</body>
+</html>
