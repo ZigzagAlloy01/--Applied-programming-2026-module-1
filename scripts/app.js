@@ -5,8 +5,8 @@
  */
 
 // --- GLOBAL VARIABLES & ENDPOINTS ---
-// Ciudad Juárez coordinates with current conditions and 7-day daily forecast
-const WEATHER_API_URL = 'https://api.open-meteo.com/v1/forecast?latitude=31.73&longitude=-106.48&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FDenver';
+// Ciudad Juárez coordinates with current conditions and  daily forecast
+const WEATHER_API_URL = 'https://api.open-meteo.com/v1/forecast?latitude=31.73&longitude=-106.48&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FDenver&forecast_days=12';
 const CURRENCY_API_URL = 'https://open.er-api.com/v6/latest/USD';
 
 let currentExchangeRate = 0; // Will store the USD to MXN rate globally
@@ -14,7 +14,7 @@ let currentExchangeRate = 0; // Will store the USD to MXN rate globally
 // --- FETCHING DATA (ASYNC/AWAIT & PROMISES) ---
 
 /**
- * Fetches the current weather and 7-day forecast from the Open-Meteo API.
+ * Fetches the current weather and daily forecast from the Open-Meteo API.
  * @returns {Promise<Object|null>} A promise that resolves to the weather data object.
  */
 async function fetchWeather() {
@@ -82,7 +82,7 @@ function formatDay(dateString) {
 // --- DOM MANIPULATION ---
 
 /**
- * Renders the advanced weather information into the DOM including current stats and a 7-day forecast array mapping.
+ * Renders the advanced weather information into the DOM including current stats and a forecast array mapping.
  * @param {Object} weatherData - The full weather data object from the API.
  */
 function renderWeather(weatherData) {
@@ -90,32 +90,33 @@ function renderWeather(weatherData) {
     if (!weatherData) return;
 
     const current = weatherData.current;
+    const currentYear = new Date().getFullYear();
     const daily = weatherData.daily;
     const condition = getWeatherDescription(current.weather_code);
 
-    // Array Method: MAP - Used to generate HTML for the 7-day forecast
+    // Array Method: MAP - Used to generate HTML for the daily forecast
     const forecastHTML = daily.time.map((timeString, index) => {
-        const dayName = formatDay(timeString);
+        const dayInfo = formatDay(timeString);
         const maxT = Math.round(daily.temperature_2m_max[index]);
         const minT = Math.round(daily.temperature_2m_min[index]);
-        const rainProb = daily.precipitation_probability_max[index];
+        // const rainProb = daily.precipitation_probability_max[index];
         const dayDesc = getWeatherDescription(daily.weather_code[index]);
 
         return `
             <div class="forecast-day">
-                <strong>${dayName}</strong><br>
+                <strong>${dayInfo}</strong><br>
                 ${dayDesc}<br>
-                H:${maxT}° L:${minT}°<br>
-                💧 ${rainProb}%
+                L:${minT}°C H:${maxT}°C<br>
+                💧 ${daily.precipitation_probability_max[index]}%
             </div>
         `;
     }).join(''); // Joining the array of strings into a single HTML string
 
     container.innerHTML = `
-        <h3>📍 Ciudad Juárez Weather</h3>
+        <h3>📍 Ciudad Juárez Weather - ${currentYear}</h3>
         <div class="current-weather">
             <p class="main-temp">Currently: <strong>${current.temperature_2m}°C</strong>, ${condition}</p>
-            <p>💨 Wind: ${current.wind_speed_10m} km/h | 💧 Humidity: ${current.relative_humidity_2m}%</p>
+            <p>💨 Wind: ${current.wind_speed_10m} km/h | Humidity: ${current.relative_humidity_2m}%</p>
         </div>
         <h4>Next Days Forecast:</h4>
         <div class="forecast-grid">
