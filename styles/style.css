@@ -52,6 +52,10 @@ header {
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
+.exchange-header {
+    margin: 0px 0 5rem 0;
+}
+
 #dashboard-container {
     display: flex;
     flex-direction: column;

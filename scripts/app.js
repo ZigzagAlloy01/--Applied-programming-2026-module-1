@@ -14,14 +14,33 @@ let currentExchangeRate = 0; // Will store the USD to MXN rate globally
 // --- FETCHING DATA (ASYNC/AWAIT & PROMISES) ---
 
 /**
+ * Performs a fetch request with recursive retries upon failure.
+ * @param {string} url - The API endpoint URL.
+ * @param {number} retries - The number of remaining retry attempts.
+ * @returns {Promise<Object>} A promise that resolves to the parsed JSON data.
+ */
+async function fetchWithRetry(url, retries = 3) {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('API fetching failed.');
+        return await response.json();
+    } catch (error) {
+        if (retries > 0) {
+            console.warn(`Connection failed. Retrying... ${retries} attempts remaining.`);
+            // Recursion occurs here:
+            return await fetchWithRetry(url, retries - 1); 
+        }
+        throw error;
+    }
+}
+
+/**
  * Fetches the current weather and daily forecast from the Open-Meteo API.
  * @returns {Promise<Object|null>} A promise that resolves to the weather data object.
  */
 async function fetchWeather() {
     try {
-        const response = await fetch(WEATHER_API_URL);
-        if (!response.ok) throw new Error('Failed to fetch weather data.');
-        const data = await response.json();
+        const data = await fetchWithRetry(WEATHER_API_URL);
         return data;
     } catch (error) {
         displayError('weather-error', error.message);
@@ -35,9 +54,7 @@ async function fetchWeather() {
  */
 async function fetchCurrency() {
     try {
-        const response = await fetch(CURRENCY_API_URL);
-        if (!response.ok) throw new Error('Failed to fetch currency rates.');
-        const data = await response.json();
+        const data = await fetchWithRetry(CURRENCY_API_URL);
         return data;
     } catch (error) {
         displayError('currency-error', error.message);
@@ -204,6 +221,11 @@ function displayError(containerId, message) {
     if (container) {
         container.innerHTML = `<p style="color: #ff6b6b; font-weight: bold;">Error: ${message}</p>`;
     }
+    Swal.fire({
+        icon: 'error',
+        title: 'Error de conexión',
+        text: message
+    });
 }
 
 // --- INITIALIZATION ---
