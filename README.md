@@ -1,78 +1,35 @@
-# Personal Family Dashboard
+# Overview
 
-## Project Description
-> This software is a responsive personal analytics center. It operates on modern client-side architectures, processing live multi-endpoint payloads and transforming raw computational states into stylized user interfaces.
+This software is a responsive personal analytics center that operates on modern client-side architectures. It process live multi-endpoint payloads and transforms raw computational states into stylized user interfaces that provide a weather forecast for Juarez, Chihuahua, Mexico, and a MXN - USD conversion system.
 
-### Core Framework Modules
-1. **Advanced Local Weather Monitor**: Intercepts real-time environmental metrics for Ciudad Juárez using the Open-Meteo API engine.
-2. **Precision Currency Converter**: An interactive currency exchange dashboard that updates exchange rates bidirectionally between Mexican Pesos (MXN) and US Dollars (USD).
+[Software Demo Video](https://youtu.be/r7RnFyig-2M)
+[GitHubPage](https://zigzagalloy01.github.io/--Family_dashboard_weatherforecast_usdmxncurrency/)
 
----
+# Development Environment
+The present software was produced using Visual Studio Code (VS Code) as the only and primary Integrated Development Environment (IDE), and its native IntelliSense was used for syntax validation. Local testing and DOM rendering evaluation were conducted using the VS Code extension Live Server and the Browser Developer Tools of Google Chrome, both of which helped to do real-time state changes and debug. DOM node injection and the payload of the REST API HTTP requests were evaluated with the same tools.
 
-## Technical Architecture & Requirements Alignment
+The core web technologies of this application are:
+- Vanilla JavaScript(ECMAScript 2015+ / ES6+).
+- HTML5 (HyperText Markup Language).
+- CSS3 (Cascading Style Sheets).
 
-### 📋 Requirements Checklist & Implementation Matrix
+The functions of the app are entirely written in native JavaScript, and front-end frameworks like React or Vue were ommited to eliminate dependency bloat. The program uses ES6+ paradigms, including async/await syntax for non-blockling asynchronous event loops, and promise-based network resolution. Template literals for dynamic HTML string interpolation and array functions were also included. Semantic elements like header, main, footer, article, section and div were used to reach a proper DOM scaffolding for JavaScript injection. IDs and classes were added to the HTML and to the dynamic HTML for the same purpose. The visual interface uses CSS custom properties, or :root variables, for scalable theme management and style implementation. Flexbox and CSS Grid were used for responsive viewport adaptation, and the application is perfectly responsive from 320px and beyond. 
 
-| Requirement | Implementation Status | Technical Description |
-| :--- | :--- | :--- |
-| **Display output to screen** | Complete | Injects weather components and economic data structures directly into the DOM using semantic elements. |
-| **Native Array ES6 Functions** | Complete | Leverages native `.map()` array iteration routines to map extended atmospheric datasets into responsive grid elements. |
-| **Recursion** | Complete | Features an asynchronous network retrieval engine (`fetchWithRetry`) that recursively cycles through connections upon communication faults. |
-| **Third-Party JavaScript Library** | Complete | Integrates the **SweetAlert2** notification module via a high-performance Content Delivery Network (CDN) to manage runtime errors. |
-| **Throw and Handle Exceptions** | Complete | Coordinates robust `try...catch` containment zones backed by explicit `throw new Error()` handlers for error control. |
-| **DOM Structures with CSS** | Complete | Governed entirely by responsive layout rules and modern visual properties. |
-| **Line Count & Comments** | Complete | Exceeds 100 lines of source code with detailed function-level documentation tags on every active definition block. |
+The sole external graphical library used in this application is SweetAlert2 v11, and was exclusively utilized within the try...catch exception handling blocks to deploy non-blocking, visually cohesive modal dialogues when network timeouts or errors occur.
 
----
+The system interfaces directly with two external endpoints: Open-Meteo API and ExchangeRate API. Open-Meteo was used to retrieve meteorological data arrays, and ExchangeRate for fetching real-time fiat currency float rates to convert MXN to USD.
 
-## Implementation Highlights
+Overall, the app injects weather components and economic data structures directly into the DOM using semantic elements. Leverages native .map() array iteration routines to map extended atmospheric datasets into responsive grid elements. Features an asynchronous network retrieval engine (fetchWithRetry) that recursively cycles through connections upon communication faults. Integrates the SweetAlert2 notification module via a high-performance Content Delivery Network (CDN) to manage runtime errors. Coordinates robust try...catch containment zones backed by explicit throw new Error() handlers for error control. It is governed entirely by responsive layout rules and modern visual properties. And exceeds 100 lines of source code with detailed function-level documentation tags on every active definition block.
 
-### Code Architecture: Recursive Networking & Error Resolution
-The system relies on an asynchronous recursive fallback architecture to handle data execution failures:
+# Useful Websites
 
-```javascript
-/**
- * Executes a network fetch request with an automatic recursive retry mechanism.
- * @param {string} url - The target service endpoint URL.
- * @param {number} retries - The remaining retry count capacity.
- * @returns {Promise<Object>} Responding JSON dataset object.
- */
-async function fetchWithRetry(url, retries = 3) {
-    try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('API communication link failure.');
-        return await response.json();
-    } catch (error) {
-        if (retries > 0) {
-            console.warn(`Connection anomaly detected. Re-evaluating network stack... Remaining attempts: ${retries}`);
-            return await fetchWithRetry(url, retries - 1); // Recursive execution invocation
-        }
-        throw error;
-    }
-}
-```
+- [Youtube](https://www.youtube.com/watch?v=GARsvcSdtj8&list=PLSCiNE9DUnEIOnCjDPTIdhR-4Ztr5dX_0)
+- [OpenMeteo](https://open-meteo.com/)
+- [ExchangeRateAPI](https://www.exchangerate-api.com/docs/free)
+- [W3Schools](https://www.w3schools.com/js/default.asp)
 
-### Script Execution Dependencies
-- [x] Integrate high-definition Open-Meteo coordinate tracking for Ciudad Juárez.
-- [x] Configure dual-direction event mapping for interactive monetary exchange rates.
-- [x] Implement robust exception throwing for invalid currency numeric bounds.
-- [x] Embed external visual alert frameworks over CDN.
+# Future Work
 
----
-
-## Installation & Local Execution Instructions
-
-To evaluate the application locally on your workstation, follow these steps:
-
-1. Download or clone the codebase repository files containing `index.html`, `scripts/app.js`, and `styles/style.css`.
-2. Ensure an active internet connection is available to stream the external currency indexes, weather readings, and CDN elements.
-3. Open the `index.html` file directly inside any standard web browser.
-4. *Optional:* Execute via a specialized local server utility (such as VS Code's Live Server extension) to ensure full telemetry tracking.
-
-For an extensive conceptual deep-dive or structural guidelines regarding the markdown elements used here, see the [Basic Syntax Documentation](https://www.markdownguide.org/basic-syntax/).
-
----
-
-## Project Verification Media
-* **Demonstration Video**: A functional video walkthrough featuring the developer present in-frame has been recorded and posted to the designated institutional channel.
-* **Repository Address**: Maintained under version control as a public repository on GitHub.
+- I could add conversion from MXN to euro and to pound sterling, and not just to USD.
+- I could add a heat map of the northern states of Mexico, which would require a third API.
+- I could add a system for the user to be able to switch the city from where the forecast is being obtained.
